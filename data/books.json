@@ -1,0 +1,92 @@
+[
+  {
+    "id": "1",
+    "title": "O Senhor dos Anéis",
+    "author": "J.R.R. Tolkien",
+    "category": "ficção",
+    "price": 89.9,
+    "available_copies": 2,
+    "description": "A épica jornada de Frodo para destruir o Um Anel e salvar a Terra-média."
+  },
+  {
+    "id": "2",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "técnico",
+    "price": 120.0,
+    "available_copies": 5,
+    "description": "Um guia prático para escrever código limpo, legível e manutenível."
+  },
+  {
+    "id": "3",
+    "title": "Harry Potter e a Pedra Filosofal",
+    "author": "J.K. Rowling",
+    "category": "infantil",
+    "price": 49.9,
+    "available_copies": 7,
+    "description": "O início da saga do bruxo mais famoso do mundo literário."
+  },
+  {
+    "id": "4",
+    "title": "1984",
+    "author": "George Orwell",
+    "category": "ficção",
+    "price": 54.9,
+    "available_copies": 2,
+    "description": "Uma distopia sombria sobre vigilância total e controle do pensamento."
+  },
+  {
+    "id": "5",
+    "title": "Arquitetura Limpa",
+    "author": "Robert C. Martin",
+    "category": "técnico",
+    "price": 99.9,
+    "available_copies": 4,
+    "description": "Princípios e práticas para criar arquiteturas de software duráveis."
+  },
+  {
+    "id": "6",
+    "title": "O Pequeno Príncipe",
+    "author": "Antoine de Saint-Exupéry",
+    "category": "infantil",
+    "price": 34.9,
+    "available_copies": 10,
+    "description": "Uma fábula poética sobre amizade, amor e o olhar da criança."
+  },
+  {
+    "id": "7",
+    "title": "Dom Quixote",
+    "author": "Miguel de Cervantes",
+    "category": "ficção",
+    "price": 69.9,
+    "available_copies": 1,
+    "description": "As aventuras delirantes do cavaleiro andante mais famoso da literatura."
+  },
+  {
+    "id": "8",
+    "title": "Python Fluente",
+    "author": "Luciano Ramalho",
+    "category": "técnico",
+    "price": 149.9,
+    "available_copies": 3,
+    "description": "Aprenda Python de forma idiomática e profissional com exemplos reais."
+  },
+  {
+    "id": "9",
+    "title": "A Menina que Roubava Livros",
+    "author": "Markus Zusak",
+    "category": "ficção",
+    "price": 59.9,
+    "available_copies": 6,
+    "description": "Uma história emocionante narrada pela Morte na Alemanha nazista."
+  },
+  {
+    "id": "10",
+    "title": "Diário de um Banana",
+    "author": "Jeff Kinney",
+    "category": "infantil",
+    "price": 39.9,
+    "available_copies": 8,
+    "description": "As aventuras cômicas de Greg Heffley no ensino médio."
+  }
+]

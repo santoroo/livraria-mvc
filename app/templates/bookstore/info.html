@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Informações — {{ store.name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <h1>{{ store.name }}</h1>
+  <p class="about-text">{{ store.about }}</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📍 Endereço</h2>
+      <p>{{ store.address }}</p>
+    </div>
+
+    <div class="info-card">
+      <h2>📞 Contato</h2>
+      <p>Telefone: {{ store.phone }}</p>
+      <p>E-mail: {{ store.email }}</p>
+    </div>
+
+    <div class="info-card">
+      <h2>🕐 Horários de Funcionamento</h2>
+      <ul>
+        {% for period, hours in store.hours.items() %}
+        <li><strong>{{ period }}:</strong> {{ hours }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <iframe
+      src="https://maps.google.com/maps?q=Rua+da+Consolação+896+São+Paulo&output=embed"
+      allowfullscreen loading="lazy">
+    </iframe>
+  </div>
+</section>
+{% endblock %}

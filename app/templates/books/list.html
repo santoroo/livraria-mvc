@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Livros — Livraria Mackenzie{% endblock %}
+
+{% block content %}
+<section class="section">
+  <h1>Nosso Acervo</h1>
+
+  <form class="search-form" action="{{ url_for('books.search') }}" method="get">
+    <input type="text" name="q" value="{{ query|default('') }}" placeholder="Pesquisar livros..." />
+    <select name="by">
+      <option value="all" {% if filter_by == 'all' %}selected{% endif %}>Todos os campos</option>
+      <option value="title" {% if filter_by == 'title' %}selected{% endif %}>Título</option>
+      <option value="author" {% if filter_by == 'author' %}selected{% endif %}>Autor</option>
+      <option value="category" {% if filter_by == 'category' %}selected{% endif %}>Categoria</option>
+    </select>
+    <button type="submit">Buscar</button>
+  </form>
+
+  <div class="category-filter">
+    <a class="filter-btn {% if not selected_category %}active{% endif %}"
+       href="{{ url_for('books.list_books') }}">Todos</a>
+    {% for cat in categories %}
+    <a class="filter-btn {% if selected_category == cat %}active{% endif %}"
+       href="{{ url_for('books.list_books', category=cat) }}">{{ cat|capitalize }}</a>
+    {% endfor %}
+  </div>
+
+  {% if books %}
+  <div class="book-grid">
+    {% for book in books %}
+    <a class="book-card" href="{{ url_for('books.detail', book_id=book.id) }}">
+      <div class="book-card-body">
+        <span class="badge badge-{{ book.category }}">{{ book.category }}</span>
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+        <p class="price">R$ {{ '%.2f'|format(book.price) }}</p>
+        <p class="availability {% if book.available_copies > 0 %}available{% else %}unavailable{% endif %}">
+          {% if book.available_copies > 0 %}
+            ✔ Disponível ({{ book.available_copies }})
+          {% else %}
+            ✘ Indisponível
+          {% endif %}
+        </p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">Nenhum livro encontrado para "{{ query }}".</p>
+  {% endif %}
+</section>
+{% endblock %}

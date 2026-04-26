@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Reserva {{ reservation.id }} — Livraria Mackenzie{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="confirmation-card">
+
+    {% if reservation.status == 'ativa' %}
+    <div class="confirmation-icon">✅</div>
+    <h1>Reserva Confirmada!</h1>
+    {% else %}
+    <div class="confirmation-icon cancelled">❌</div>
+    <h1>Reserva Cancelada</h1>
+    {% endif %}
+
+    <div class="reservation-details">
+      <div class="reservation-code">
+        <span class="code-label">Código da Reserva</span>
+        <span class="code-value">#{{ reservation.id }}</span>
+      </div>
+
+      <ul class="reservation-info">
+        <li><strong>Livro:</strong> {{ reservation.book_title }}</li>
+        <li><strong>Nome:</strong> {{ reservation.customer_name }}</li>
+        <li><strong>E-mail:</strong> {{ reservation.customer_email }}</li>
+        <li><strong>Data:</strong> {{ reservation.created_at }}</li>
+        <li>
+          <strong>Status:</strong>
+          <span class="status-badge {{ reservation.status }}">{{ reservation.status|capitalize }}</span>
+        </li>
+      </ul>
+    </div>
+
+    {% if reservation.status == 'ativa' %}
+    <p class="confirmation-note">
+      Apresente o código <strong>#{{ reservation.id }}</strong> na livraria para retirar o livro.
+    </p>
+
+    <form action="{{ url_for('reservations.cancel', reservation_id=reservation.id) }}" method="post"
+          onsubmit="return confirm('Deseja realmente cancelar esta reserva?')">
+      <button type="submit" class="btn btn-danger">Cancelar Reserva</button>
+    </form>
+    {% endif %}
+
+    <a class="btn" href="{{ url_for('books.list_books') }}">Ver mais livros</a>
+  </div>
+</section>
+{% endblock %}
